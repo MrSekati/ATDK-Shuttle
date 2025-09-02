@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ATDK SHUTTLE SERVICES | Contact</title>
+  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ATDK SHUTTLE SERVICES — airport transfers, corporate transport, and private shuttles. Elegance in every mile" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.webp" alt="ATDK SHUTTLE SERVICES logo" class="logo" />
+        <span class="brand-text">
+          <strong>ATDK SHUTTLE SERVICES</strong>
+          <small>Elegance in every mile</small>
+        </span>
+      </a>
+      <nav id="nav" class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="contact.html" class="btn btn-accent">Contact</a>
+      </nav>
+      <button class="hamburger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page">
+    <div class="container grid-2">
+      <section>
+        <h1>Contact Us</h1>
+        <p>Ask about availability, pricing, or custom routes. We'll get back to you quickly.</p>
+        <form id="quote" class="form" action="#" method="post">
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" />
+          </div>
+          <div class="form-row">
+            <label for="pickup">Pickup Location</label>
+            <input id="pickup" name="pickup" required />
+          </div>
+          <div class="form-row">
+            <label for="dropoff">Drop-off Location</label>
+            <input id="dropoff" name="dropoff" required />
+          </div>
+          <div class="form-row">
+            <label for="date">Date & Time</label>
+            <input id="date" name="date" type="datetime-local" />
+          </div>
+          <div class="form-row">
+            <label for="message">Notes</label>
+            <textarea id="message" name="message" rows="4" placeholder="Passengers, flight number, extras…"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </form>
+        <div class="contact-details">
+          <h3>Or reach us directly</h3>
+          <ul class="list-unstyled">
+            <li><a href="tel:+27638764843">+27 63 876 4843</a></li>
+            <li><a href="tel:+27769160033">+27 76 916 0033</a></li>
+            <li><a href="mailto:info@atdkshuttles.co.za">info@atdkshuttles.co.za</a></li>
+            <li><a href="https://wa.me/27638764843" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </section>
+      <aside>
+        <h2>Find Us</h2>
+        <div class="map">
+          <iframe title="Map placeholder" src="https://maps.google.com/maps?q=Johannesburg&t=&z=11&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+        <p class="muted">Replace the map with your exact address.</p>
+      </aside>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>ATDK SHUTTLE SERVICES</h4>
+        <p>Elegance in every mile</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="list-unstyled">
+          <li><a href="tel:+27638764843">+27 63 876 4843</a></li>
+          <li><a href="tel:+27769160033">+27 76 916 0033</a></li>
+          <li><a href="mailto:info@atdkshuttles.co.za">info@atdkshuttles.co.za</a></li>
+          <li>Johannesburg, South Africa</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="list-unstyled">
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html#quote">Get a Quote</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">
+      <small>&copy; <span id="year"></span> ATDK SHUTTLE SERVICES.</small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Hamburger toggle
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.getElementById('nav');
+
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('show');
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', !expanded);
+    });
+
+    // Footer year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: simple form submit prevention for demo
+    const form = document.getElementById('quote');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you! Your request has been sent.');
+      form.reset();
+    });
+  </script>
+
+  <style>
+    /* Small addition for mobile menu */
+    .nav.show { display: flex; flex-direction: column; gap: 1rem; }
+    @media (max-width: 900px) { 
+      .nav { display: none; } 
+      .nav.show { display: flex; }
+    }
+  </style>
+
+</body>
+</html>
